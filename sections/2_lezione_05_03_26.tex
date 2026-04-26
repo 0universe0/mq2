@@ -1,0 +1,191 @@
+\subsection{Autovalori e autovettori}
+Iniziamo ora una trattazione su autovettori ed autovalori per chiarire eventuali dubbi a riguardo, l'ideale sarebbe riuscire ad elencare con brevi cenni l'essenziale per affrontare il resto del programma del corso.
+\paragraph{Relazione di base}
+$$ A \ket{a} = a \ket{a} $$ 
+dove $ \ket{a} \in \mathcal{H} $, e per ogni $ a \in \mathbb{R}$ vale $ A^{\dagger} = A $. Si presentano i seguenti casi particolari:
+\begin{itemize}
+    \item $ \ket{a} \in \mathcal{H} $ si dice autovettore proprio quando lo spettro è discreto: 
+    $$ Spd(A) \quad \ket{a_i} $$
+    \item $ \ket{a} \in S' $ si dice autovettore generalizzato quando lo spettro è continuo: 
+    $$ Spc(A) \quad \ket{a} $$
+\end{itemize}
+La discretizzazione dello spettro si indica così: $ a_i \quad i \in \mathbb{Z} $, mentre la sua continuità: $ a \in I_a \subset \mathbb{R}$.
+\paragraph{Cosa sono autovalori e autovettori?}
+Premessa: Se ho $ r \in \mathbb{C} $ allora $ r $ è un punto regolare di $ A $  se $ \exists (A - r\mathbb{I})^{-1}  $ (operatore inverso moltiplicato per l'operatore iniziale da come risultato l'identità $ \mathbb{I} $ ). Ricordando l'algebra lineare abbiamo quindi la relazione $ (A - r \mathbb{I}) \neq 0 $ che ci garantisce di essere alle prese con un punto regolare.
+\paragraph{Autovalori}
+
+Sono i punti in cui l'oggetto appena descritto è nullo, $ a $  è autovalore di $ A $ se $ (A - a\mathbb{I})\ket{a} = 0 $.
+
+\paragraph{Def.}
+$$ || (A - r \mathbb{I}) \ket{\psi}|| $$ 
+applico l'operatore ad un vettore dello spazio di Hilbert e ne calcolo la norma... Normalizzando $ \forall  \psi \in D_A  $ ottengo:
+$$ \frac{||(A - r \mathbb{I}) \ket{\psi}||}{||\ket{\psi}||} $$
+ovviamente $ \ket{\psi} \neq 0 $. Adesso cerchiamo l'estremo inferiore di questo insieme di numeri positivi... Se l'estremo:
+\begin{itemize}
+    \item $ c > 0 $ allora $ r $ è un punto regolare
+    \item $ c = 0 $ allora $ r $ è un autovalore generalizzato
+\end{itemize}
+Riassumendo in modo formale possiamo dire che:
+\begin{itemize}
+    \item Se $ Inf = \qq{min.} \rightarrow \exists \ket{\psi_a} / (A - a \mathbb{I}) \ket{\psi_a} = 0$\\
+        allora $ \ket{\psi} $ è autovettore proprio ($Spd(A)$)
+    \item Se $ Inf \neq \qq{min.} \rightarrow  \nexists \ket{\psi_a} / (A -a \mathbb{I}) \ket{\psi_a} = 0 $\\
+        allora $ \ket{\psi} $ è autovettore generalizzato ($ Spc(A) $) 
+\end{itemize}
+\subsection{Digressione: Teorema Spettrale}
+\begin{teorema}
+    Sia $ A $ un operatore autoaggiunto, $ \ket{a} \in S' $ e valga $ A\ket{a} = a \ket{a} $. Allora
+    $$ \qty{\ket{a}} = \qty{\ket{a_i}, i \in \mathbb{Z}} \cup \qty{\ket{a}, a \in \mathbb{I}_0} $$ 
+    L`insieme completo degli $ \ket{a} $ è costruito unendo uno spettro discreto ed uno continuo. 
+\end{teorema}
+
+Posso definire $ \forall \ket{f} \in S $ spazio delle funzioni di prova, i coefficienti opportuni di Fourier:
+\begin{itemize}
+    \item $ f_i = \bra{a_i}\ket{f} \quad | \quad \sum_i |f_i|^{2} < \infty $
+    \item $ f(a) = \bra{a}\ket{f} $ dove $ f(a) \in f_2 (I_a) $ e
+        $$ \int_{I_a} |f(a)|^{2} da < \infty$$ 
+\end{itemize}
+
+\subsubsection{Commenti generali}
+\marginpar{\raggedright{perchè lo posso fare?}}
+Presi due vettori:
+\begin{equation}
+    \label{eq:plancherel}
+ \forall \ket{f}, \ket{g} \quad \bra{f} \ket{g} = \sum_i f_i ^{*} g_i + \int_{I_a} g^{*}(a) g(a)
+\end{equation}
+vale la precedente relazione se usiamo la Disuguaglianza di Plancherel (\ref{eq:plancherel}).
+peró a tal proposito noi sappiamo che se $ f = g $ vale:
+$$ \bra{f}\ket{f} = ||f||^{2}  = \sum_i |f_i| ^{2}  + \int_{I_a} da |f(a)|^{2} $$ 
+quindi posso scrivere il vettore $ \ket{f} $ tramite la base degli autovettori, siccome soddisfano la relazione di completezza:
+\begin{equation}
+    \ket{f} = \sum \int_{Sp(A)} f(a) \ket{a} 
+\end{equation}
+dove la relazione di completezza è:
+\begin{equation}
+    \sum \int_{Sp(A)} \ket{a}\bra{a} = Id
+\end{equation}
+
+Questa rappresentazione ci permettere di esprimere in forma operatoriale l`operatore $ A $:
+$$ A = \sum \int_{Sp(A)} a \ket{a} \bra{a} $$
+quindi, preso un operatore autoaggiunto, l`insieme dei suoi autovettori è base per S (perché devo poter usare distribuzioni temperate, questo vale per ogin stato rapidamente decrescente).
+\marginpar{\raggedleft{cosa significa che gli stati sono rapidamente decrescenti?}}
+\paragraph{Esempio operatore posizione}
+Consideriamo l`operatore posizione $ \hat{X} $ in 1 dim. e supponiamo che abbia autovettori che soddisfano la relazione:
+$$ X \ket{x_0} = x_0 \ket{x_0} $$
+Se $ X $ è autoaggiunto, i suoi autovalori saranno reali $ \qty(\in \mathbb{R}) $. Nello spazio delle coordinate valgono le seguenti uguaglianze:
+$$ \mel{x}{X}{x_0} = \mel{x}{x_0}{x_0} = x_0 \bra{x}\ket{x_0} $$
+$$ x \bra{x}\ket{x_0} = x_0 \bra{x}\ket{x_0} $$ 
+$$ x f_0 (x) = x_0 f_0(x) $$ 
+È un casino perchè nessuna $ f \in L^{2}(\Omega) $.
+$$ f(x) = \delta(x - x_0) $$
+gli autovalori sono necessariamente continui, vogliamo però che gli stati siano normalizzati alla $ \delta $ di dirac:
+$$ x_0 \in \mathbb{R} \qq{e} \ket{x_0} \in S` $$ 
+Ricordando la relazione di completezza $ Id = \int dx \ket{x} \bra{x} $:
+$$ \bra{f}\ket{g} = \int dx \bra{f} \ket{x} \ket{x} \bra{g} $$
+quindi vale:
+\begin{equation}
+\ket{f} = \int dx \braket{x}{f}\ket{x}    
+\end{equation}
+
+La funzione d`onda è il coefficiente di Fourier dello stato $ \ket{f} $ nella base $ \qty{\ket{x}} $.
+
+\paragraph{Esempio operatore impulso}
+$$ P \ket{k} = k \ket{k} $$ 
+$$ \mel{x}{P}{k} = k \braket{x}{k} $$ 
+$$ \int dx` \mel{x}{p}{x`}\braket{x`}{k} = k \braket{x}{k} $$ 
+$$ \int dx` \delta(x - x`) \qty(-i \frac{d}{dx}) \braket{x`}{k} = k \braket{x}{k}$$
+che implica:
+$$ -i \frac{d}{dx} \braket{x}{k} - k \braket{x}{k} $$ 
+$$ -i \frac{d}{dx} f_k (x) = k f_k (x) $$ 
+da cui:
+$$ f_k(x) = N e^{ikx} \in S` \qq{Spettro continuo} $$ 
+Quasi tutti gli operatori sono diagonali, usando la completezza degli stati possiamo semplificare il problema riconducendoci ad integrare una $ \delta $ di Dirac. Integrando otteniamo come visto la relazione cercata. A questo punto dovreste normalizzare!
+\begin{equation}
+    f_k (x = \frac{1}{\sqrt{2\pi}}e^{ikx}
+\end{equation}
+Che è la rappresentazione della delta:
+$$ \delta = \int_{-\infty}^{\infty} \frac{e^{\qty[i(k - k`)x]} }{2 \pi} dx $$ 
+\paragraph{Funzione d`onda generica}
+Considerando una funzione d'onda generica valgono quindi le seguenti:
+\begin{equation}
+    \ket{f} = \int_{-\infty}^{\infty}dk \braket{k}{f}\ket{k} = \int_{-\infty}^{\infty} dk f(k) \ket{k}
+\end{equation}
+\begin{equation}
+    f(x) = \braket{x}{f} = \int_{-\infty}^{\infty} dk \braket{x}{k}\braket{k}{f} = \int_{-\infty}^{\infty} \frac{dk}{\sqrt{2\pi}} e^{-ikx} f(k)
+\end{equation}
+
+Che sono cose note \ldots quando la $ f \notin \mathcal{H} $ allora lo spettro risulta continuo.\footnote{la trattazione che abbiamo appena affrontato vale per funzioni di prova. Ora affronteremo l`approssimazione a S.}
+
+Il fatto che $ \ket{k} \in \mathcal{H} $ (non necessariamente $ \in S $) implica che nel caso in cui:
+\begin{itemize}
+    \item spettro solo discreto $ \rightarrow  $  nessun problema!
+        $$ \ket{a_i} \in \mathcal{H} \qq{} f_i = \braket{a_i}{f} $$ 
+    \item spettro continuo
+        $$ A \qq{} D_A | \qty[D_A] \subset \mathcal{H} $$ 
+        dove la chiusura di $ D_A $ è un chiuso in $ \mathcal{H} $. In questo caso si dice che S è denso in $ \mathcal{H} $:
+        $$ \forall \ket{\psi} \in \mathcal{H}, \exists \qty{\ket{\psi_n} \in S} $$ 
+        tale che:
+        $$ \lim_{n\to\infty} \ket{\psi_n} = \ket{\psi} $$
+        e che quindi:
+        $$ \braket{a}{\psi} = \psi(a) = \lim_{n\to\infty} \psi_n(a) $$  
+        $$ \psi_n (a) = \braket{a}{\psi_n} $$ 
+        sia ben definito.
+\end{itemize}
+
+In questa sezione ci interessa studiare il limite in media quadratica della successione seguente:
+$$ \psi(a) | \lim_{n\to\infty} \int_{Sp(A)} da |\psi(a) 0 \psi_n(a)|^{2} = 0 $$
+questa identità prene il nome di Integrale di Lebesgue,
+\marginpar{\raggedright{da approfondire}}
+conosciamo la classe di equivalenza di funzioni che rendono vera questa identità.
+\subsection{Azione di $ \bra{a} $ su una funzione non osservabile}
+Supponiamo di avere due stati $ \psi $ e $ \phi $ tali che valga:
+$$ \braket{\phi}{\psi} = \int da \phi^{*} (a) \psi(a) $$ 
+le osservabili sono invarianti al variare del rappresentante della classe di equivalenza scelta. Data questa avvertenza posso allora usare le precedenti come base per $ \mathcal{H} $.
+
+\paragraph{Recap}
+\begin{itemize}
+    \item stato $ \rightarrow  $  vettore di $ \mathcal{H} $ 
+    \item quantità fisiche $ \rightarrow  $  operatori su $ \mathcal{H} $ 
+    \item gli spazi di Hilbert sono isomorfi tra loro
+    \item le osservabili sono le stesse per tutti i sistemi
+\end{itemize}
+
+\subsection{SCOC: Sistema completo di osservabili commutabili}
+Questo concetto indica il numero massimo di osservabili i cui operatori commutano nel sistema considerato.
+$$ A_i,\qq{} i=1,...,n; \qq{} \qty[A_i, A_j] = 0, \qq{} \forall i, j. $$ 
+Il numero di osservabili commutanti corrisponde al numero di gradi di libertà del sistema (dof). Se due operatori commutano, allora significa che possono essere diagonalizzati contemporaneamente:
+$$ A_i \ket{v} = v_i \ket{v} $$
+A questo punto viene naturale chiedersi se l`autovettore di $ A_i $ sia anche autostato di $ A_j $ :
+$$ A_j A_i \ket{v} = v_i \qty(A_j\ket{v}) $$ 
+questa relazione soddisfa la stessa equazione agli autovalori precedente, essendo proporzionale a $ \ket{v} $ anche esso è autovalore.
+$$ A_j \ket{v} \propto \ket{v} $$ 
+$$ A_j \ket{v} = v_j \ket{v} $$
+$$ A_i \ket{v} = v_i \ket{v} $$
+Con i numeri quantici risulta essere
+$$ \ket{v} = \ket{v_1, v_2, v_3, \ldots v_n} $$ 
+se abbiamo usato tutti gli $ A_i $  allora è uno stato non degenere, in alternativa se lo stato è degenere significa allora che mancano degli $ A_i $ all`appello. Consideriamo il seguente esempio per mostrare come la ``degenerazione`` sia una conseguenza diretta della mancanza di operatori rilevanti nei nostri conti.
+\paragraph{Esempio degenerazione}
+Supponiamo che $ \exists \ket{v_1}, \ket{v_2} $ e che valga la relazione per un generico operatore:
+$$ A_i \ket{v_1} = v_i \ket{v_1} \qq{} A_i \ket{v_2} = v_i \ket{v_2} $$
+da questa è evidente che ci siamo dimenticati un operatore che commuta (operatore di scambio):
+$$ B \ket{v_1} = \ket{v_2}  $$ 
+$$ A_i B \ket{v_1} = A_i \ket{v_2} = v_i \ket{v_2} $$ 
+$$ B A_i \ket{v_1} =  B v_i \ket{v_2} = v_i \ket{v_2} $$ 
+Sapendo che $ \qty[B, A] = 0 $. Ogni volta che abbiamo inserito tutti i numeri quantici allora identifichiamo in modo univoco lo stato con cui stiamo lavorando.
+$$ A_i \ket{\alpha_1, \alpha_2, \ldots \alpha_n} = \alpha_i \ket{\alpha_1, \alpha_2, \ldots \alpha_n} $$
+$$ \sum \int \alpha_i \ket{\alpha_1, \alpha_2, \ldots \alpha_n} \bra{\alpha_1, \alpha_2, \ldots \alpha_n} = Id \qq{completo} $$
+Costruiamo una base per il nostro problema, che a questo punto non avendone ancora visto l'inizio potremmo pensare che sia intimo. L`ambiguità operatoriale nella ricerca di operatori adatti si risolve nella ricerca di operatori Hermitiani:
+$$ O_{classico} = pq \qq{} O_q = \hat{p}\hat{q},\qq{} \hat{q}\hat{p},\qq{} \frac{1}{2}\qty(\hat{p}\hat{q} + \hat{q}\hat{p}) \qq{Hermitiano}  $$ 
+dove le prime due identità sono classicamente equivalenti
+\chapter{Primi passi verso la meccanica quantistica}
+\section{Particella libera in 3d}
+Supponiamo di avere 3 operatori in un insieme completo:
+$$ \hat{x_1}, \qq{} \hat{x_2} \qq{} \hat{x_3} $$ 
+$$ \hat{x_i}\ket{x_1, x_2, x_3} = x_i \ket{x_1, x_2, x_3}$$
+in cui vale l'identità:
+$$ Id = \int d^{3} x \ket{x_1, x_2, x_3}\bra{x_1, x_2, x_3}$$
+e in cui possiamo esprimere lo stato $ \ket{\psi} $ come:
+$$ \ket{\psi} = \int d^{3} x \braket{\vec{x}}{\psi}\ket{\vec{x}} \qq{dove} \braket{\vec{x}}{\psi} = \psi(\vec{x}) \in L^{2}(\Omega)$$.
+Spazio quadrato sommabile tridimensionale. Nel caso dell`impulso è analogo:
+$$ \hat{k_i} \ket{k1, k2, k3} = k_i \ket{\vec{k}} \qq{dove} \braket{\vec{k}}{\psi} = \psi(\vec{k})$$
+

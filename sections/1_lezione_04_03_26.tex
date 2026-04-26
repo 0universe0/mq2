@@ -1,0 +1,196 @@
+\chapter{Cenni matematici}
+Ai fini della formulazione teorica riportiamo qui sotto alcuni formalismi matematici utili nella seguente trattazione
+\section{Postulati della meccanica quantistica}
+\begin{itemize}
+    \item a) Come si descrive lo stato di un sistema fisico a tempo fissato $ (t = t_0) $.
+    \item b) Dato lo stato, come possiamo predire il risultato della misura di una osservabile?
+    \item c) Noto lo stato al tempo $ t = t_0 $ come si determina in quale stato si troverà il sistema al tempo $ t = t_1 > t_0 $ ?
+\end{itemize}
+Iniziamo la nostra formulazione a partire da una risposta classica alle nostre domande.
+\section{Risposta Classica}
+
+\paragraph{a)}
+Fissato $ t = t_0 $ lo stato ha $ n $ dof, è descrivibile usando variabili del tipo
+\begin{displaymath}
+    \qty{ p_0^{\alpha},q_0^{\alpha}} \quad \text{2n-dim}
+\end{displaymath}
+Lo stato del sistema è un punto.
+
+\paragraph{b)}
+
+Qualunque osservabile è funzione delle variabili $ p $ e $ q $: $ F(p,q) $
+
+\begin{displaymath}
+    \implies t = t_0: \quad F(p_0, q_0)
+\end{displaymath}
+
+\paragraph{c)}
+L'evoluzione temporale è ben descritta secondo l'equazione di Hamilton (Lagrange):
+\begin{center}
+    2n eq. del 1° ordine (Hamilton)\\
+    n eq. del 2° ordine (Lagrange)
+\end{center}
+in tal caso, tutto è deterministico. Spostiamo ora la nostra attenzione su una trattazione di natura quantistica...
+
+\section{Risposta Quantistica}
+\subsection{Postulato 0}
+Lo stato di un sistema fisico a $ t = t_0 $ è rappresentato da un raggio nello spazio di Hilbert separabile associato al sistema.
+\begin{displaymath}
+    \ket{\psi(t_0)} \in \mathcal{H} \qq{elemento dello spazio di Hilbert}
+\end{displaymath}
+
+\begin{displaymath}
+    \bra{\psi}\ket{\psi} \qq{raggio (a meno di una fase)}
+\end{displaymath}
+\subsection{Digressione su formalismi utili}
+\paragraph{Spazio di Hilbert $ \mathcal{H} $ }
+Sia $ E $ uno spazio vettoriale su $ \mathbb{C} $ (posso moltiplicare i vettori per numeri complessi). $ E $ diventa uno spazio \textbf{unitario} se $ \exists $ un prodotto scalare $ ( , ) $ su di esso. Un prodotto scalare è definito come un'applicazione che soddisfa le seguenti proprietà:
+$$ (,): a,b \in E \rightarrow (a,b) \in \mathbb{C} $$ 
+\begin{itemize}
+    \item lineare: $ (a, \beta_1 b_1 + \beta_2 b_2) = \beta_1 (a, b_1) + \beta_2 (a, b_2) $ 
+    \item Hermitiano: $ (a, b) = (b, a)^{*} $ 
+    \item Definito positivo: $ (a,a) \geq 0, (a,a) = 0 \rightarrow  a = 0 $ 
+\end{itemize}
+A questo punto, sapendo che in uno spazio \textbf{unitario} vale la seguente...
+\paragraph{Disuguaglianza di Schwarz}
+\begin{displaymath}
+    |(a,b)|^{2} \leq (a,a) (b,b)
+\end{displaymath}
+Il fatto che lo spazio sia unitario implica automaticamente che esso sia anche:
+\begin{displaymath}
+    E \qq{unitario} \rightarrow \qq{normato e metrico}
+\end{displaymath}
+\begin{displaymath}
+    ||a|| = \sqrt{(a,a)}
+\end{displaymath}
+Eureka! Abbiamo una normalizzazione, quindi possiamo definire una distanza...
+$$ d(a,b) = ||a - b|| $$ 
+Che ci permette di gestire la topologia del nostro spazio, definiamo quindi gli intorni e cosa succede nei loro pressi:
+$$ I_{\epsilon}(a) = \left\{ b \in E / ||a-b|| < \epsilon \right\} $$
+Definendo il limite...
+$$ a = \lim_{x\to\infty} a_m \rightarrow \lim_{m\to\infty} ||a - a_m|| = 0 $$
+$$ \forall \epsilon > 0 \quad \exists m_0 / \forall m > m_0, ||a - a_m|| < \epsilon $$
+Ora spostiamo la nostra attenzione sulla continuità del prodotto scalare rispetto al limite
+$$ \lim_{n\to\infty} (b, a_n) = (b,a) $$ 
+
+\paragraph{Dim.}
+$$ (b,a) - (b, a_n) = (b, a - a_n) $$ 
+Usando la disuguaglianza di Schwarz:
+$$ |(b, a-a_n)|^{2} \leq (b,b)(a-a_n,a-a_n) $$
+il cui termine a secondo membro va a $ 0 $ quando si fa agire il limite, di conseguenza anche il primo. $ \Box $
+
+\paragraph{Enter: Spazio duale $ E^{*} $ }
+Definiamo lo spazio duale $ E^{*} $ come lo spazio dei funzionali lineari continui definiti su $ E $:
+$$ \hat{b} \in E^{*}: E \rightarrow \mathbb{C} \quad \hat{b}: a \in E \rightarrow (b,a) \in \mathbb{C} $$
+A questo punto possiamo apprezzare l'eleganza della notazione di Dirac, la useremo spesso...
+$$ \hat{b}: \bra{b} \rightarrow  (b,a) \bra{b}\ket{a} $$
+!Achtung! Questi commenti valgono ovviamente solo per spazi unitari a dimensione finita. Per quanto riguarda il caso di spazi a dimensione infinita, siamo capaci di trattarli al meglio se sono \textbf{separabili} (in seguito la definizione).
+
+\paragraph{Spazio separabile (def)}
+Uno spazio si dice separabile se $ \exists $ insiemi \textbf{completi}¹ e \textbf{numerabili} di vettori $ \left\{ \ket{e_i} \right\} $ al suo interno.
+
+\marginpar{\raggedright Nota: Approfondire con Disuguaglianza di Parzeval/Bessel}
+
+\footnote{Un insieme si dice completo se qualunque funzione dello spazio si può scrivere come combinazione lineare dei vettori della base.}
+
+\paragraph{Completezza di uno spazio (varie formulazioni in ordine di rilevanza)}
+$$ \bra{e_i}\ket{e_j} = \delta_{ij} \qq{Base ON}$$
+\begin{itemize}
+    \item $ \forall \ket{v} \in E \quad \exists c_i \in \mathbb{C} / \sum |c_i|^{2} < \infty \qq{per questa relazione converge²} $
+    \item $ \ket{v} = \sum_i c_i \ket{e_i} $
+    \item $ \sum_{i=1}^{N} \ket{e_i}\bra{e_i} = \mathbb{I} $
+\end{itemize}\footnote{In questo caso la somma dei coefficienti $ c_i $ da come risultato $ || \ket{v}||^{2} $ } \footnote{Quindi possiamo costruire un operatore usando la relazione di completezza dellinsieme.}
+
+Uno spazio si dice completo se ogni successione di Cauchy al suo interno è convergente.
+$$ \qq{SdC:} \left\{ \ket{a}_n | \forall \epsilon > 0 \quad \exists m_0 \quad | \quad n,m > m_0 \rightarrow  d(a_n, a_m)<\epsilon \right\} $$
+In sostanza, gli elementi della successione si avvicinano. Nel caso in cui ci trovassimo a lavorare con uno spazio non completo ma fossimo caparbi, possiamo ricorrere alla procedura di completamento: si aggiungono i limiti delle successioni di Cauchy per completare l'insieme scelto. Un po' di nomenclatura:
+\paragraph{Spazio di Banach}
+Spazio normato completo
+\paragraph{Spazio di Hilbert}
+Spazio unitario completo
+\paragraph{Funzioni quadrato sommabili}
+$$ \psi(x) \in L^{2}(a,b) $$ 
+Scelto un intervallo si usano basi diverse
+\paragraph{Spazio delle funzioni di prova $S$}
+$$ S = \left\{ f(x) / f \in C^{\infty}, \lim_{x\to\infty} x^{p} \frac{d^{n}f}{dx^{n} } = 0 \quad \forall p, n \in \mathbb{Z}, \forall x \in \mathbb{R} \right\} $$
+\begin{itemize}
+    \item infinitamente derivabile
+    \item rapidamente decrescente
+    \item $ f $ e le sue derivate vanno a $ 0 $ più in fretta di una potenza qualunque
+\end{itemize}
+\paragraph{Spazio delle distribuzioni temperate $S'$}
+Lo spazio $ S' $ è lo spazio dei funzionali lineari continui su $ S $:
+$$ T \in S' \qq{se} T: S \rightarrow  \mathbb{C}, T: g \in S \rightarrow  \bra{T}\ket{g} \in \mathbb{C} $$
+!Achtung! L'ultimo $ \bra{}\ket{} $ non è un prodotto scalare, perchè gli elementi appartengono a spazi diversi. Soddisfa però le stesse proprietà, possiamo pensare ad esso come l'azione di un funzionale su un vettore.
+$$ \bra{T}\ket{g} \in \mathbb{C} \qq{è una distribuzione temperata} $$
+è lineare
+$$ \bra{T}\ket{\alpha g_1 + \beta g_2} = \alpha\bra{T}\ket{g_1} + \beta\bra{T}\ket{g_2} $$ 
+continuo
+$$ \ket{T}\bra{\lim_{n\to\infty} g_n} = \lim_{n\to\infty} \bra{T}\ket{g_n} \qq{continuità del funzionale} $$
+scrivasi anche:
+$$ \int_{-\infty}^{\infty} T^{*}(x)g(x) dx $$ 
+\begin{itemize}
+    \item Se $ T \in S $ allora la relazione è banale e converge
+    \item Se $ T \notin S $ no! Se $ T $ cresce come esponenziale non va bene.
+\end{itemize}
+Richieste su T:
+\begin{itemize}
+    \item Crescenza algebrica finita (pena la non convergenza)
+    \item Localmente integrabile $ \forall (a,b) \in \mathbb{R} $ (no singolarità)
+\end{itemize}
+
+\paragraph{Detto tra noi...}
+$ T $ è distribuzione regolare sse 
+\begin{equation}
+    \leftrightarrow T(x) \rightarrow \int_{-\infty}^{\infty}T^{*} (x)g(x)dx
+\end{equation}
+perchè esista l'integrale mi servono le condizioni sopra specificate su $ T $.
+
+
+Usando una scrittura abusata possiamo portare l'esempio della delta di Dirac:
+$$ \bra{\delta}\ket{g(x)} = g(0) $$
+Per la quale solitamente ci serviamo della scrittura immaginaria:
+$$ \int_{-\infty}^{\infty} dx \delta(x) g(x) $$ 
+che non significa molto siccome non sappiamo nemmeno come integrare la delta.
+
+\paragraph{Limite debole}
+$$ T = \lim_{n\to\infty} T_n \quad / \qq{azione} \bra{T}\ket{g} = \lim_{n\to\infty} \bra{T_n}\ket{g} $$ 
+\marginpar{\raggedleft Per sapere cosa è $ T $ ho bisogno di capire come si comporta se applicato ad ogni funzione, una volta che lo so posso allora definirlo.}
+$ \exists $ sempre una rappresentazione su distribuzione regolare. Facciamo ora qualche commento rigardo allo spazio $ L^{2}(\Omega) $ su cui lavoreremo.
+$$ L^{2}(a,b) = S \subset \mathcal{H} \subset S' \qq{Terna di Gel'fand} $$
+Possiamo approssimare un elemento di $ \mathcal{H} $ come successione di elementi di $ S $. La precedente relazione ci dice che $ S $ è denso in $ \mathcal{H} $.
+\paragraph{Postulato $ 0' $}
+Ogni quantità misurabile è associata ad una \textbf{osservabile}. Parleremo quindi di operatori aggiunti il cui dominio è denso in $ \mathcal{H} $. Gli autovettori (propri o generalizzati) formano una base ON per $ \mathcal{H} $.
+
+\paragraph{Operatori}
+$$ A: \quad Dom(A) \subset \mathcal{H} \rightarrow  \mathcal{H} $$
+$$ A^{\dagger}: \qq{aggiunto} / \quad \bra{\mu}(A\ket{v}) = (\bra{v}(A^{\dagger} \ket{\mu}))^{*} $$ 
+
+Data questa interessante relazione possiamo calcolare qualunque elemento di matrice di $ A $ dato il suo aggiunto $ A^{\dagger} $ 
+$$ \forall  \ket{v} \in Dom(A)  $$ 
+$$ \forall  \bra{\mu} \in Dom(A^{\dagger}) $$ 
+$ A $ è autoaggiunto se $ A = A^{\dagger}  $ e quindi $ Dom(A) = Dom(A^{\dagger} ) $. Su un intervallo finito, le funzioni devono quindi essere periodiche. Dato un operatore aggiunto supponiamo...
+$$ D_A \subset S \qq{nel dom. ci sono funzioni di prova} $$ 
+Definiamo l'azione di $ A $ sulla distribuzione come segue:
+$$ A \ket{T}: \quad A: S' \rightarrow S' $$ 
+dove
+$$ A: \bra{T} \in S' \rightarrow  \bra{T}A \in S' $$ 
+$$ A \ket{v} \qq{è noto} \Rightarrow \ket{\mu} \in \mathcal{H} $$ 
+A questo punto viene naturale chiedersi se valga:
+$$ A: S' \rightarrow  S' $$ 
+Se pensiamo ad $ A $ come:
+$$ A: \bra{T} \rightarrow \bra{T}A $$
+$$ \bra{T}A: \ket{g} \in S \rightarrow \bra{T}(A\ket{g}) \in \mathbb{C}$$
+Che è la relazione corretta dell'azione di un operatore su un $ \bra{} $. Se $ T $ è una funzione abbiamo le seguenti relazioni:
+$$ \bra{T}A\ket{g} = \bra{g}A^{\dagger} \ket{T}^{*}  \rightarrow  \bra{g}A\ket{T}^{*}  $$
+$$ \bra{g}A\ket{T} = \bra{T}A\ket{g}^{*}  $$ 
+quindi perveniamo a:
+$$ \bra{T}\ket{g}^{*} = \bra{g}\ket{T} $$ 
+Posso girare la relazione...\\
+Supponiamo ora che valgano le considerazioni seguenti:
+$$ A = -i \dv{}{x} \quad T = e^{ikx} \qq{che non $\in L^{2}(\Omega)$, è invece una dist. temp.} $$
+$$ AT = k e^{ikx} $$ 
+A questo punto riprendendo le relazioni precedenti ed usando la notazione di Dirac:
+$$ (\bra{T}A)\ket{g} = \bra{T}(A\ket{g)} = \int_{-\infty}^{\infty}dx e^{-ikx} (-i \dv{}{x})g $$
+$$ \bra{g}(A\ket{T}) = \int_{-\infty}^{\infty}dx g^{*} (x) (ke^{ikx} ) $$ 
+Ottimo! Siamo riusciti ad estendere l'azione dell'operatore come complesso coniugato.
