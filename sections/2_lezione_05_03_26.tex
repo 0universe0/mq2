@@ -58,15 +58,15 @@ peró a tal proposito noi sappiamo che se $ f = g $ vale:
 $$ \bra{f}\ket{f} = ||f||^{2}  = \sum_i |f_i| ^{2}  + \int_{I_a} da |f(a)|^{2} $$ 
 quindi posso scrivere il vettore $ \ket{f} $ tramite la base degli autovettori, siccome soddisfano la relazione di completezza:
 \begin{equation}
-    \ket{f} = \sum \int_{Sp(A)} f(a) \ket{a} 
+    \ket{f} = \sumint_{Sp(A)} f(a) \ket{a} 
 \end{equation}
 dove la relazione di completezza è:
 \begin{equation}
-    \sum \int_{Sp(A)} \ket{a}\bra{a} = Id
+    \sumint_{Sp(A)} \ket{a}\bra{a} = Id
 \end{equation}
 
 Questa rappresentazione ci permettere di esprimere in forma operatoriale l`operatore $ A $:
-$$ A = \sum \int_{Sp(A)} a \ket{a} \bra{a} $$
+$$ A = \sumint_{Sp(A)} a \ket{a} \bra{a} $$
 quindi, preso un operatore autoaggiunto, l`insieme dei suoi autovettori è base per S (perché devo poter usare distribuzioni temperate, questo vale per ogin stato rapidamente decrescente).
 \marginpar{\raggedleft{cosa significa che gli stati sono rapidamente decrescenti?}}
 \paragraph{Esempio operatore posizione}
@@ -173,7 +173,7 @@ $$ A_i B \ket{v_1} = A_i \ket{v_2} = v_i \ket{v_2} $$
 $$ B A_i \ket{v_1} =  B v_i \ket{v_2} = v_i \ket{v_2} $$ 
 Sapendo che $ \qty[B, A] = 0 $. Ogni volta che abbiamo inserito tutti i numeri quantici allora identifichiamo in modo univoco lo stato con cui stiamo lavorando.
 $$ A_i \ket{\alpha_1, \alpha_2, \ldots \alpha_n} = \alpha_i \ket{\alpha_1, \alpha_2, \ldots \alpha_n} $$
-$$ \sum \int \alpha_i \ket{\alpha_1, \alpha_2, \ldots \alpha_n} \bra{\alpha_1, \alpha_2, \ldots \alpha_n} = Id \qq{completo} $$
+$$ \sumint \alpha_i \ket{\alpha_1, \alpha_2, \ldots \alpha_n} \bra{\alpha_1, \alpha_2, \ldots \alpha_n} = Id \qq{completo} $$
 Costruiamo una base per il nostro problema, che a questo punto non avendone ancora visto l'inizio potremmo pensare che sia intimo. L`ambiguità operatoriale nella ricerca di operatori adatti si risolve nella ricerca di operatori Hermitiani:
 $$ O_{classico} = pq \qq{} O_q = \hat{p}\hat{q},\qq{} \hat{q}\hat{p},\qq{} \frac{1}{2}\qty(\hat{p}\hat{q} + \hat{q}\hat{p}) \qq{Hermitiano}  $$ 
 dove le prime due identità sono classicamente equivalenti
@@ -188,4 +188,61 @@ e in cui possiamo esprimere lo stato $ \ket{\psi} $ come:
 $$ \ket{\psi} = \int d^{3} x \braket{\vec{x}}{\psi}\ket{\vec{x}} \qq{dove} \braket{\vec{x}}{\psi} = \psi(\vec{x}) \in L^{2}(\Omega)$$.
 Spazio quadrato sommabile tridimensionale. Nel caso dell`impulso è analogo:
 $$ \hat{k_i} \ket{k1, k2, k3} = k_i \ket{\vec{k}} \qq{dove} \braket{\vec{k}}{\psi} = \psi(\vec{k})$$
+\section{Buca rettangolare in 1d}
+Consideriamo il caso di una buca rettangolare con potenziale del tipo:
+\begin{equation}
+V(x) =    
+\begin{cases}
+    0 \qq{} |x| > a\\
+    V_0 \qq{} |x| < a
+\end{cases}
+\end{equation}
+E che il sistema sia descritto da un hamiltoniana del tipo:
+\begin{equation}
+    H = \frac{p^{2}}{2m} + V(x) \qq{} H\ket{\psi} = E \ket{\psi}
+\end{equation}
+Risolvendo l`equazione di Schroedinger per lo stato in questione otteniamo:
+$$ -\frac{h^{2}}{2m} \frac{d^2}{dx^2} \psi(x) + V(x) \psi(x) = E \psi(x) $$
+otteniamo:
+$$\frac{d^2}{dx^2} \psi(x) + \frac{2m}{h^{2}} \qty[E - V(x)] \psi(x) = 0 $$ 
+Che vale nel caso in cui siamo alle prese con una distribuzione temperata.
+\begin{itemize}
+    \item $ \psi \in L^{2}(\mathbb{R}) \rightarrow $ E discreto
+    \item $ \psi \in S \rightarrow  $ E continuo
+\end{itemize}
+Se $ \psi, \psi` \in C $. Se la discontinuità esplode per va di $ \delta $ e $ \delta ` $ che impoediscono di risolvere l'equazione differenziale.
 
+\subsection{Risoluzione}
+\paragraph{Caso $ E > 0 $ }
+$$ \psi``(x) + k_I ^{2} \psi = 0 \qq{} |x| > a$$ 
+con $ k_I = \frac{2m}{\hbar ^{2} } E $. Questo vale nelle zone $ I $ e $ III $.
+$$ \psi``(x) + k_{II} ^{2} \psi = 0 \qq{} |x| < a$$ 
+con $ k_{II} = \frac{2m (E - V_0)}{\hbar^{2} } $ 
+la soluzione valida è del tipo:
+\begin{equation}
+    \psi(x) = 
+    \begin{cases}
+        Ae^{ik_I x} + Be^{-ik_I x} \qq{} x < a \\
+        Ce^{ik_{II} x} + De^{-ik_{II} x} \qq{} -a < x < a \\
+        Fe^{ik_I x} + Ge^{-ik_I x} \qq{} x > a 
+    \end{cases}
+\end{equation}
+con $ A \ldots G \in \mathbb{C} $.
+
+\paragraph{Osservazioni}
+
+La $ \psi $ è una distribuzione temperata e non è $ \in L^{2} $, ad infinito va a $ 0 $.
+$$ \rightarrow \qq{dovrebbero essere assenti i vincoli sul valore di E} $$ 
+$$ SpC(H) = \mathbb{R} $$ 
+Il ragionamento a grandi linee si costruisce come segue: Devo imporre le condizioni di raccordo
+\begin{itemize}
+    \item 4 equazioni in 6 incognite
+    \item la matrice dei coefficienti non è singolare, quindi possiamo sempre risolvere il sistema esprimendo 4 dei 6 parametri in funzione degli altri 2
+\end{itemize}
+
+Esprimendo C, D, F e G in funzione di A e B. I parametri $ k_I $ e $ k_{II}  $ restano indipendenti come l`energia E. Lo spazio delle soluzioni è doppiamente degenere:
+\begin{center}
+    II soluzioni (II parametri)
+\end{center}
+
+Manca quindi un operatore $ \qty(\hat{\Pi}) $ invariante per parità. Altrimenti influenzando le condizioni al contorno e assumendo che le particelle arrivano solo da SX, non abbiamo il termine negativo e non serve $ \hat{\Pi} $; il sistema è identificato univocamente.

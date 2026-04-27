@@ -1,2 +1,147 @@
-\section{Buca rettangolare in 1d}
+\section{Buca rettangolare con potenziale negativo}
+In questo caso esaminiamo il comportamento quantistico di un`onda di probabilità che si trova a scontrarsi con una buca a potenziale negativo, l`energia E della particella è maggiore di $ 0 $.
+$$ \qty[P, H] $$ 
+$$ P \ket{x} = \ket{-x} $$
+$$ P^{2} \ket{x} = P \ket{-x} = \ket{x} $$
+L`operatore parità commuta con l`Hamiltoniana, gli autostati di P sono anche gli stessi di H. Se ci troviamo in questa situazione possiamo usare autostati pari o dispari, se non lo sono possiamo costruirli (quanto godo).
+\paragraph{Esempio delucidante}
+\begin{equation}
+    \begin{split}
+        H \ket{\psi_1} = \lambda \ket{\psi_1}\\
+        H \ket{\psi_2} = \lambda \ket{\psi_2}
+    \end{split}
+    \rightarrow 
+    \begin{cases}
+        \ket{\psi_{+}} = \ket{\psi} + P\ket{\psi}\\
+        \ket{\psi_{-}} = \ket{\psi} - P\ket{\psi}
+    \end{cases}
+\end{equation}
+\begin{equation}
+    \begin{cases}
+        P \ket{\psi_{+}} = P \ket{\psi} + P^{2} \ket{\psi} = \ket{\psi_{+}}\\
+        P \ket{\psi_{-}} = P \ket{\psi} - P^{2} \ket{\psi} = - \qty(\ket{\psi} - P \ket{\psi}) = - \ket{\psi_{-}}
+    \end{cases}
+\end{equation}
+Possiamo anche eliminare la degenerazione con condizioni di contorno.\\ Azzerando i coefficienti ad esempio possiamo imporre che la direzione iniziale di propagazione dell`onda sia da SX verso DX.
+\section{Buca rettangolare con energia maggiore del potenziale nella regione della buca}
+Classicamente la particella sta tra gli estremi $ -a $ e $ a $. Quantisticamente cosa succede? In questa sezione cerchiamo di rispondere a questa domanda. Iniziamo analizzando formalmente il caso in esame:
+\begin{align}
+    1)\qq{} \psi``(x) - \beta^{2} \psi(x) = 0 \qq{} |x| > a\\
+    2)\qq{} \psi``(x) - k^{2} \psi(x) = 0 \qq{} |x| < a
+\end{align}
+con $ k^{2} = \frac{2m}{\hbar} (E - V_0) > 0 $ e $ \beta^{2}  = - \frac{2m}{\hbar}E > 0 $. Sia $ k $ che $ \beta $ hanno le dimensioni di una lunghezza, possiamo moltiplicarle per la dimensione della buca:
+\begin{equation*}
+    \begin{split}
+        ka = \xi\\
+        \beta a = \eta
+    \end{split}
+    \qq{}
+    \rightarrow 
+    k^{2} + \beta^{2} = - \frac{2m}{\hbar^{2} } V_0
+    \qq{}
+    \rightarrow
+    \xi^{2} + \eta^{2} = r^{2} 
+\end{equation*}
+Risolvendo le equazioni $ 1) $ e $ 2) $ otteniamo:
+\begin{equation}
+    \psi(x) = 
+    \begin{cases}
+        Ae^{\beta x} + Be^{-\beta x} \qq{} x < -a \\
+        Ce^{ikx} + De^{-i k x} \qq{} -a < x < a \\
+        Fe^{\beta x} + Ge^{-\beta x} \qq{} x > a 
+    \end{cases}
+\end{equation}
+Vogliamo che il complementare di $ \psi(x) $ sia una distribuzione (deve essere definita una densità di probabilità totale o relativa).
+Vogliamo quindi che i pezzi esponenziali non ci siano, altrimenti diverge.
+\begin{equation}
+    \psi(x) = 
+    \begin{cases}
+        Ae^{\beta x} \qq{} x < -a \\
+        Ce^{ikx} + De^{-i k x} \qq{} -a < x < a \\
+        Ge^{-\beta x} \qq{} x > a 
+    \end{cases}
+\end{equation}
+In tal caso $ \psi(x) \in S \subset L^{2}(\mathbb{R}) $. Se il determinante delle componenti è diverso da 0, l`unica soluzione è banale; la soluzione possibile resta la $ \ket{\psi} $ identicamente nulla. Noi cerchiamo la soluzione non banale, a tal proposito ci serve che $ \Delta = 0 $, questa identità impone condizioni su $ k $ e $ \beta $ che portano inevitabilmente alla quantizzazione dell`energia E.
+\paragraph{Esempio funzione pari}
+\begin{equation}
+    \psi_p(x) = 
+    \begin{cases}
+        N e^{\beta x}\\
+        M cos(kx)\\
+        N e^{-\beta x} 
+    \end{cases}
+    \qq{}
+    \psi_d(x) = 
+    \begin{cases}
+        - A e^{\beta x}\\
+        C cos(kx)\\
+        A e^{-\beta x} 
+    \end{cases}
+\end{equation}
+Imponiamo le condizioni di raccordo per $ \psi_p(x) $:
+\begin{equation*}
+    \begin{cases}
+        Mcos(ka) = N e^{-\beta a} \\
+        Mksin(ka) = N \beta e^{-\beta a} 
+    \end{cases}
+    \qq{dividendo otteniamo}
+    \rightarrow 
+    k tg(ka) = \beta
+\end{equation*}
+proseguendo nei calcoli, ricordando le condizioni in funzione delle variabili adimensionali costruite precedentemente:
+\begin{equation*}
+    \begin{cases}
+        \xi tg(\xi) = \eta \qq{pari}\\
+        \xi ctg(\xi) = - \eta \qq{dispari}
+    \end{cases}
+    \qq{sommando una di queste a}
+    \xi^{2} + \eta^{2} = r^{2}
+\end{equation*}
+otteniamo un set discreto di soluzioni per il nostro sistema.
+Entrambe le equazioni sono soddisfatte quando si intersecano la funzione $ tg $ o $ ctg $ e la circonferenza di raggio $ r $ nel piano $ \eta, \xi $.
+\section{Buca di potenziale $E < V_0$}
+\begin{equation}
+    \psi(x) = 
+    \begin{cases}
+        Ae^{\beta_1 x} \qq{} x < -a \\
+        Be^{-\beta_2 x} + Ce^{\beta_2 x} \qq{} -a < x < a \\
+        De^{-\beta_1 x} \qq{} x > a 
+    \end{cases}
+\end{equation}
+
+\paragraph{Riassunto}
+\begin{itemize}
+    \item $ E < V_0 \qq{non possibile} $ 
+    \item $ V_0 < E < 0 \qq{livelli discreti} Spd(H) \subset \qty[V_0, 0] $ 
+    \item $ E > 0 \qq{qualsiasi valore è permesso} Spc(H) = \qty[0, + \infty] $\\
+        in questo ultimo caso le funzioni d`onda sono vettori generalizzati per H
+\end{itemize}
+\section{Riconduzione a casi limite}
+$$ V_0 \rightarrow -\infty \qq{buca infinita} $$ 
+In tal caso lo spettro è discreto con $ r^{2} \rightarrow \infty $ e $ \xi = n \frac{\pi}{2} $, quanto vale quindi E? 
+$$ r^{2} - \eta^{2} = \frac{n^{2} \pi^{2}}{4} = \qty(- \frac{2m}{\hbar} V_0 + \frac{2m}{\hbar^{2}} E) a^{2} $$
+$$ E_n - V_0 = \frac{\hbar^{2}  n^{2}  \pi^{2} }{8ma^{2}} $$
+Le energie vengono contate a partire da $ V_0 $, lo scarto è quantizzato.
+\paragraph{Esempio: Buca poco profonda (Esiste quindi uno stato legato)}
+$$ V_0 \rightarrow 0 \qq{} r^{2} \rightarrow 0 $$ 
+$$ \eta^{2} + \xi^{2} = r^{2} \qq{qual è l`energia di questo stato?} $$ 
+Nel caso di uno stato pari abbiamo:
+$$ \xi \sim 0 \qq{} \rightarrow \qq{} \eta = \xi tg(\xi) \sim \eta = \xi^{2} $$ 
+\begin{equation*}
+    \begin{cases}
+        \eta^{2} + \xi^{2} = r^{2}\\
+        \eta = \xi^{2}
+    \end{cases}
+    \qq{}
+    \rightarrow
+    \qq{}
+    \begin{cases}
+        \eta = r^{2} - \eta^{2} \sim \eta = r^{2} \qq{che ci da info su E}\\
+        \eta = \qty(\sqrt{- \frac{2mE}{\hbar}})a = - \frac{2mV_0}{\hbar^{2}}a^{2} = r^{2} 
+    \end{cases}
+\end{equation*}
+Da cui otteniamo condizioni sull`energia, e sappiamo ora che per quanto piccolo uno stato legato esiste sempre:
+\begin{equation}
+    E = - \frac{2ma^{2} }{\hbar^{2} }V_0^{2} 
+\end{equation}
 
